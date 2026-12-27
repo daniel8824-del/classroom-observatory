@@ -44774,7 +44774,7 @@ function u5() {
 		if (!$.wide || !px() || _8 || $.stage !== "view" || tx.rows.at(-1)?.t === +u8) return;
 		let e = tx.rows.at(-1);
 		tx.rows = [...e && Math.abs(e.t - u8) < 432e5 ? tx.rows.slice(0, -1) : tx.rows, dr(u8)].slice(-8);
-	})(), document.body.dataset.stage = $.stage, document.body.classList.toggle("wide", $.wide), T8 = !0, Q("b-wide").hidden = $.target !== "jup", Q("b-wide").textContent = $.wide ? "가운데를 크게 보기" : "위성까지 넓게 보기", Q("book").hidden = Q("b-day").hidden = !$.wide, $.wide !== n5 && m5();
+	})(), document.body.dataset.stage = $.stage, document.body.classList.toggle("wide", $.wide), T8 = !0, Q("b-wide").hidden = $.target !== "jup", Q("b-wide").textContent = $.wide ? "가운데를 크게 보기" : "위성까지 넓게 보기", Q("book").hidden = Q("b-day").hidden = !$.wide, $.wide !== n5 && h5();
 	for (let e of Q("groups").children) e.setAttribute("aria-pressed", +e.dataset.g === f8);
 	if (Q("targets").replaceChildren(...l8.filter((e) => vn[e].g === f8).map((e) => {
 		let t = document.createElement("button");
@@ -44805,12 +44805,12 @@ function u5() {
 		if ($.wide) {
 			let e = tx.rows.length;
 			return tx.tied ? function() {
-				let e = nx.moons.filter((e) => e.state !== "seen");
-				return "목성을 도는 위성 넷입니다. " + (e.length ? o5(e.map((e) => e.n).join(", "), "은", "는") + (e.every((t) => t.state === e[0].state) ? {
-					behind: " 지금 목성 뒤에 있어",
-					shadow: " 지금 목성 그림자에 들어",
-					front: " 지금 목성 앞을 지나고 있어"
-				}[e[0].state] : " 지금 목성에 가리거나 겹쳐") + " 보이지 않습니다" : "가장 안쪽의 이오는 약 1.8일에 한 바퀴를 돕니다");
+				let e = {
+					front: "목성 앞을 지나고 있어",
+					behind: "목성 뒤에 있어",
+					shadow: "목성 그림자에 들어"
+				}, t = Object.keys(e).map((e) => [e, nx.moons.filter((t) => t.state === e).map((e) => e.n)]).filter((e) => e[1].length);
+				return "목성을 도는 위성 넷입니다. " + (t.length ? "지금 " + t.map(([t, n]) => o5(n.join(", "), "은", "는") + " " + e[t]).join(", ") + " 보이지 않습니다" : "가장 안쪽의 이오는 약 1.8일에 한 바퀴를 돕니다");
 			}() : e < 2 ? "목성 옆의 작은 점들을 보세요. 하루 뒤에는 어디에 있을까요?" : e < 4 ? "앞의 그림과 무엇이 달라졌나요? 며칠 더 지켜보세요" : e < 6 ? "점들이 목성에서 멀리 가지 않습니다. 왜 그럴까요?" : "공책에서 같은 위성끼리 이어 보세요";
 		}
 		return E8 ? $.ir && !d3("orionIR") ? "적외선 사진을 읽는 중입니다" : $.ir ? "적외선에서는 먼지에 가려졌던 별이 드러납니다" : $.photo ? S8 < 1 ? "빛을 모으는 중입니다" : e.g === 2 ? e.see : "빛을 오래 모으니 색이 보입니다" : $.D < 150 && !$.photo ? e.body === "Moon" ? e.see : "거울이 작아 " + (e.g === 2 ? "별이 낱낱이 나뉘지 않습니다" : e.body ? "자잘한 무늬가 뭉개집니다" : "거의 보이지 않습니다") + ". 거울을 키워 보세요" : e.g === 2 ? "별이 하나하나 보입니다. 사진을 찍어 색을 견줘 보세요" : mx() && $.f === 40 ? "눈에는 흐린 회색입니다. 사진을 찍어 보세요" : e.see : "또렷해졌습니다. 끌어서 가운데로 옮겨 보세요";
@@ -44827,18 +44827,22 @@ function u5() {
 		"넷"
 	][t5()] + (t5() > 1 ? "은" : "는") + " 원 밖에 있습니다" : wx() > 24 ? "접안렌즈 24는 더 크게 보입니다" : "" : "";
 	for (let e of Q("eps").children) e.setAttribute("aria-pressed", +e.dataset.f === wx());
-	Q("b-shoot").hidden = !mx(), Q("b-shoot").textContent = $.photo ? "눈으로 보기" : "사진 찍기", Q("b-ir").hidden = !($.target === "orion" && $.photo && S8 >= 1), Q("b-ir").setAttribute("aria-pressed", $.ir), Q("b-robot").hidden = !e8[$.target] || $.stage !== "view", Q("b-air").setAttribute("aria-pressed", $.air), Q("knob").setAttribute("aria-valuetext", px() ? "또렷함" : "흐림"), innerWidth < innerHeight ? m5() : f5(), $.wide && p5();
+	Q("b-shoot").hidden = !mx(), Q("b-shoot").textContent = $.photo ? "눈으로 보기" : "사진 찍기", Q("b-ir").hidden = !($.target === "orion" && $.photo && S8 >= 1), Q("b-ir").setAttribute("aria-pressed", $.ir), Q("b-robot").hidden = !e8[$.target] || $.stage !== "view", Q("b-air").setAttribute("aria-pressed", $.air), Q("knob").setAttribute("aria-valuetext", px() ? "또렷함" : "흐림"), innerWidth < innerHeight ? h5() : p5(), $.wide && m5();
 }
-var d5 = null;
-function f5() {
+var d5 = null, f5 = !1;
+function p5() {
 	let e = Q("near");
 	if (!d5 || !$.target || !e.textContent) return;
-	let { d: t, cx: n, cy: r, low: i, side: a } = d5, o = $.wide ? .16 : .06, s = e.style;
-	s.maxWidth = a ? a.w + "px" : "", s.whiteSpace = a ? "normal" : "nowrap";
-	let c = e.offsetWidth, l = e.offsetHeight, u = t * (.5 - o), d = Math.hypot(c / 2, u) < t / 2 - 2 && ($.wide || u - l > d8.arcsec / 7200 / _n($).view * t + 2), f = a ? a.y + l < i : r + t / 2 + 4 + l * .8 < i;
-	s.left = (!d && a ? a.x + a.w / 2 : n) + "px", s.top = (d || !f ? r + u - l : a ? a.y : Math.min(r + t / 2 + 4, i - l + 2)) + "px";
+	let { d: t, cx: n, cy: r, low: i, side: a } = d5, o = e.style;
+	o.maxWidth = a ? a.w + "px" : "", o.whiteSpace = a ? "normal" : "nowrap";
+	let s = e.offsetWidth, c = e.offsetHeight, l = _n($).view, u = t * ($.wide ? .34 : .44), d = n - y8[0] / l * t, f = r + y8[1] / l * t, p = d8.arcsec / 7200 / l * t + 3, m = Math.hypot(s / 2, u) < t / 2 - 2, h = (e) => Math.hypot(Math.max(Math.abs(d - n) - s / 2, 0), Math.max(e - f, f - e - c, 0)) > p, g = a ? a.y : Math.min(r + t / 2 + 4, i - c + 2), [_, v] = [
+		m && h(r + u - c) && [n, r + u - c],
+		(a ? a.y + c < i : r + t / 2 + 4 + c * .8 < i) && [a ? a.x + a.w / 2 : n, g],
+		m && h(r - u) && [n, r - u]
+	].find(Boolean) || [n, r + u - c];
+	o.left = _ + "px", o.top = v + "px";
 }
-function p5() {
+function m5() {
 	let e = Q("sheet"), t = e.clientWidth, n = e.clientHeight, r = tx.rows.length, i = [
 		t,
 		n,
@@ -44884,39 +44888,41 @@ for (let e of gn.eps) {
 	let t = document.createElement("button");
 	t.dataset.f = e, t.textContent = e, t.onclick = () => Tx(e), Q("eps").append(t);
 }
-var m5 = (e = C8) => {
+var h5 = (e = C8) => {
 	C8 = a8(e, .45, 1), n5 = $.wide;
 	let t = innerWidth, n = innerHeight, r = t < n, i = document.documentElement.style, a = (e) => {
 		for (let t in e) i.setProperty("--" + t, e[t] + "px");
 	};
 	r && a({ sb: n - Q("ctl").getBoundingClientRect().top + 10 });
-	let o = parseFloat(getComputedStyle(Q("step")).bottom) || 112, s = r ? 46 : n <= 560 ? 22 : 28, c = r ? Q("head").getBoundingClientRect().bottom + 8 : 8, l = n - o - s - 6, u = l - c, d = n5 && r && t / n > .48, f = n5 && r && !d, p = f ? a8(u * .4, 150, 230) : 0, m = r && !n5 && $.target && _n($).near ? 22 : 0, h = d ? Math.min(u - 34, t * .5) : Math.min(u - p - m - (f ? 12 : 0), t * (r ? .94 : .62)), g = d ? 14 + h / 2 : t / 2, _ = n5 && r ? c + h / 2 : (c + l - m) / 2;
+	let o = parseFloat(getComputedStyle(Q("step")).bottom) || 112, s = r ? 46 : n <= 560 ? 22 : 28, c = r ? Q("head").getBoundingClientRect().bottom + 8 : 8, l = n - o - s - 6, u = l - c, d = n5 && r && t / n > .48, f = n5 && r && !d, p = f ? a8(u * .4, 150, 230) : 0, m = r && !n5 && $.target && _n($).near ? 22 : 0, h = d ? Math.min(u - 34, t * .5) : Math.min(u - p - m - (f ? 12 : 0), t * (r ? .94 : .62)), g = (c + l - m) / 2, _ = Q("sz").getBoundingClientRect(), v = h;
+	if (r && !n5) for (; v > 60 && Math.hypot(Math.max(_.left + 8 - t / 2, 0), Math.max(_.top + 6 - g, 0)) < v / 2 + 2;) v -= 2;
+	let y = d ? 14 + v / 2 : t / 2, b = n5 && r ? c + v / 2 : g;
 	if (a({
-		d: h * C8,
-		cy: _,
-		cx: g
+		d: v * C8,
+		cy: b,
+		cx: y
 	}), d5 = {
-		d: h * C8,
-		cx: g,
-		cy: _,
+		d: v * C8,
+		cx: y,
+		cy: b,
 		low: f ? l - p : l,
 		side: d ? {
 			x: 14,
-			w: h,
-			y: c + h + 38
+			w: v,
+			y: c + v + 38
 		} : null
 	}, n5) {
-		let e = r ? 18 : n <= 560 ? 20 : 40, i = d ? 14 + h + 12 : f ? e : Math.max(g + h * C8 / 2 + 60, t - e - 290), o = d ? c : f ? l - p : Q("top").getBoundingClientRect().bottom + 12;
+		let e = r ? 18 : n <= 560 ? 20 : 40, i = d ? 14 + v + 12 : f ? e : Math.max(y + v * C8 / 2 + 60, t - e - 290), o = d ? c : f ? l - p : Q("top").getBoundingClientRect().bottom + 12;
 		a({
 			bx: i,
 			by: o,
 			bw: t - e - i,
 			bh: Math.min(l - o, 470),
-			sx: d ? t - g - 44 : 8,
-			sy: d ? n - c - h - 32 : n - l + p + 4
-		}), $.target && p5();
+			sx: d ? t - y - 44 : 8,
+			sy: d ? n - c - v - 32 : n - l + p + 4
+		}), $.target && m5();
 	}
-	Q("z-").disabled = C8 <= .451, Q("z+").disabled = C8 >= .999, f5(), T8 = !0;
+	Q("z-").disabled = C8 <= .451, Q("z+").disabled = C8 >= .999, p5(), T8 = !0;
 };
 Q("knob").oninput = (e) => {
 	b8 = +e.target.value, px() && (b8 = x8), r5 = 0, u5();
@@ -44938,8 +44944,8 @@ Q("knob").oninput = (e) => {
 	e ? (tx.eve ??= u8, _x(e), p8 = h8 = d8.az, m8 = d8.alt, rx = 1, r5 = 0, u5()) : i5("목성이 해와 가까워져 이제 밤에 보이지 않습니다");
 }, Q("b-tie").onclick = () => {
 	tx.tied = !tx.tied, r5 = 0, u5();
-}, Q("b-info").onclick = () => Q("info").showModal(), Q("b-x").onclick = () => Q("info").close(), Q("b-robot").onclick = () => c5(0), Q("r-c").onclick = () => Q("robot").close(), Q("z-").onclick = () => m5(C8 - .1), Q("z+").onclick = () => m5(C8 + .1);
-var h5 = (e, t) => {
+}, Q("b-info").onclick = () => Q("info").showModal(), Q("b-x").onclick = () => Q("info").close(), Q("b-robot").onclick = () => c5(0), Q("r-c").onclick = () => Q("robot").close(), Q("z-").onclick = () => h5(C8 - .1), Q("z+").onclick = () => h5(C8 + .1);
+var g5 = (e, t) => {
 	let n = null;
 	e.onpointerdown = (t) => {
 		n = [t.clientX, t.clientY], e.setPointerCapture(t.pointerId);
@@ -44947,15 +44953,15 @@ var h5 = (e, t) => {
 		n && (t(e.clientX - n[0], e.clientY - n[1]), n = [e.clientX, e.clientY], T8 = !0);
 	};
 };
-h5(Q("v"), (e, t) => {
+g5(Q("v"), (e, t) => {
 	$.stage !== "view" && (ex.a -= e * .005, ex.e = a8(ex.e + t * .003, -.06, .9));
-}), h5(Q("eye"), (e, t) => {
+}), g5(Q("eye"), (e, t) => {
 	let n = Q("eye").clientWidth;
 	Ex(-e / n, t / n);
 }), Q("v").addEventListener("wheel", (e) => {
 	e.preventDefault(), $.stage !== "view" && (ex.z = a8(ex.z * (1 + e.deltaY * .001), .45, 1.8)), T8 = !0;
 }, { passive: !1 }), Q("eye").addEventListener("wheel", (e) => {
-	e.preventDefault(), m5(C8 * (1 - e.deltaY * 8e-4));
+	e.preventDefault(), h5(C8 * (1 - e.deltaY * 8e-4));
 }, { passive: !1 }), addEventListener("keydown", (e) => {
 	if (e.target.tagName === "INPUT" || document.querySelector("dialog[open]")) return;
 	let t = {
@@ -44966,7 +44972,7 @@ h5(Q("v"), (e, t) => {
 	}[e.key];
 	t && (e.preventDefault(), Ex(t[0] * .04, t[1] * .04));
 });
-function g5(e) {
+function _5(e) {
 	if (_8) {
 		if (_8.t += e / (vx || _8.next ? .9 : 1.7), _8.t >= .5 && $.f !== _8.to) {
 			if ($.f = _8.to, v8 < .8) xx();
@@ -44999,7 +45005,7 @@ function g5(e) {
 	let t = +($.stage === "view");
 	v8 !== t && (v8 = a8(v8 + (t ? e / 3.2 : -e / 1.6), 0, 1), T8 = !0);
 	let n = _8 ? Math.min(v8, 1 - .4 * Math.min(_8.on ? 1 : o8(_8.t / .24), _8.next ? 1 : o8((1 - _8.t) / .24))) : v8, r = o8(n / .6), i = o8((n - .6) / .34), a = o8((n - .8) / .2);
-	if (document.documentElement.style.setProperty("--o", a.toFixed(3)), document.body.classList.toggle("eye", a > .98 && !_8), $.photo && S8 < 1 && ((S8 = Math.min(1, S8 + e / 4)) === 1 && u5(), T8 = !0), a < 1) {
+	if (document.documentElement.style.setProperty("--o", a.toFixed(3)), f5 !== (a > .98 && !_8) && (f5 = !f5, document.body.classList.toggle("eye", f5), $.target && h5()), $.photo && S8 < 1 && ((S8 = Math.min(1, S8 + e / 4)) === 1 && u5(), T8 = !0), a < 1) {
 		ax.scope.aim(p8, m8), ax.scope.root.updateMatrixWorld(!0), ax.scope.lens(_8 ? _8.to : $.f, _8?.from, _8 ? a8((_8.t - .1) / .8, 0, 1) : 0), ax.scope.hood && (ax.scope.hood.visible = r < .5);
 		let e = innerWidth, t = innerHeight, n = e < t, a = h8 * Math.PI / 180, o = a + ex.a, s = a + Math.PI + .3, c = ex.e, l = 5 * ex.z * (n ? 1.7 : 1), u = n ? 2.6 : 1.8, d = ax.cam, f = ax.scope.seatAt(), p = ax.scope.eyeAt(), m = o + c8(o * 180 / Math.PI, s * 180 / Math.PI) * (Math.PI / 180) * r, h = s8(Math.cos(c) * l, u, r) + Math.sin(r * Math.PI) * 1.1;
 		d.fov = 36, d.position.set(Math.sin(m) * h, s8(Math.max(.2, .62 + Math.sin(c) * l), 1.7, r), .33 - Math.cos(m) * h).lerp(p, i), d.setViewOffset(e, t, 0, t * s8(n ? .1 : .05, 0, r), e, t), d.lookAt(s8(s8(0, f.x * .6, r), f.x, i), s8(s8(1.32, f.y * .6 + .24, r), f.y, i), s8(s8(.33, .33 + (f.z - .33) * .6, r), f.z, i)), ax.relight(m), ax.render();
@@ -45019,17 +45025,17 @@ function g5(e) {
 		dim: 1 - o8(rx)
 	}), document.hidden || (w8 += e, T8 = !0));
 }
-var _5 = 0;
-function v5(e) {
-	requestAnimationFrame(v5);
-	let t = Math.min(.1, (e - _5) / 1e3 || 0);
-	_5 = e, T8 && (T8 = !1, g5(t));
+var v5 = 0;
+function y5(e) {
+	requestAnimationFrame(y5);
+	let t = Math.min(.1, (e - v5) / 1e3 || 0);
+	v5 = e, T8 && (T8 = !1, _5(t));
 }
-var y5 = () => {
-	m5(C8), $.target && u5(), ax.size(innerWidth, innerHeight);
+var b5 = () => {
+	h5(C8), $.target && u5(), ax.size(innerWidth, innerHeight);
 };
-addEventListener("resize", y5);
-var b5 = () => ({
+addEventListener("resize", b5);
+var x5 = () => ({
 	...$,
 	time: +u8,
 	alt: d8?.alt,
@@ -45054,18 +45060,18 @@ var b5 = () => ({
 	step: Q("step").textContent
 });
 window.scope = {
-	get: b5,
+	get: x5,
 	W: ax,
 	sky: ox,
-	lens: m5,
-	move: (e, t) => (Ex(e, t), b5()),
+	lens: h5,
+	move: (e, t) => (Ex(e, t), x5()),
 	set: (e = {}) => {
 		for (let t of [
 			"D",
 			"f",
 			"air"
 		]) t in e && ($[t] = e[t]);
-		return e.target && Sx(e.target, !0), "photo" in e && ($.photo = e.photo, S8 = +!!e.photo), "ir" in e && ($.ir = e.ir), "wide" in e && e5(e.wide), u5(), g5(0), b5();
+		return e.target && Sx(e.target, !0), "photo" in e && ($.photo = e.photo, S8 = +!!e.photo), "ir" in e && ($.ir = e.ir), "wide" in e && e5(e.wide), u5(), _5(0), x5();
 	}
-}, cx(), y5(), u5(), requestAnimationFrame(v5), document.body.classList.add("on");
+}, cx(), b5(), u5(), requestAnimationFrame(y5), document.body.classList.add("on");
 })();
