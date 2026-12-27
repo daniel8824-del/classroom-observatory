@@ -29,14 +29,19 @@ body:not([data-stage=home]) #ctl>:first-child{visibility:visible}body:not(.eye) 
 #info1{color:#d9dbe3;text-shadow:0 0 3px #04060b,0 0 9px #04060b}#top button{text-shadow:0 0 3px #04060b,0 0 8px #04060b}body[data-stage=view]:not(.eye) #top{background:rgba(4,6,11,.62);border-radius:99px;padding:2px 16px;margin:-2px -16px}
 #msg{bottom:auto;top:calc(30px + clamp(28px,5.6vh,46px)*1.15 + 58px);right:40px;text-shadow:0 0 8px #04060b}body[data-stage=view] #msg{top:auto;left:50%;right:auto;transform:translateX(-50%);bottom:112px;white-space:nowrap;font-size:16px}body[data-stage=view]:has(#msg:not(:empty)) #step{visibility:hidden}
 @media(max-height:560px) and (min-aspect-ratio:1/1){#msg{left:20px;top:82px;font-size:13px}body[data-stage=view] #msg{bottom:78px;font-size:13px}#top{font-size:11.5px;gap:12px}}
-@media(max-width:380px){body.eye #head{top:80px}body.eye h1{font-size:26px}#top button{padding:4px 0}}
+@media(max-width:380px){body:not([data-stage=home]) #head{top:80px}body:not([data-stage=home]) h1{font-size:26px}#top button{padding:4px 0}}
 @media(max-aspect-ratio:1/1){#msg{left:18px;right:18px;top:158px;font-size:14px}body[data-stage=home] #msg{top:auto;bottom:calc(196px + env(safe-area-inset-bottom))}body:not([data-stage=home]) #msg{left:18px;right:18px;transform:none;top:auto;bottom:256px;white-space:normal;text-align:center;font-size:14.5px}#shade{background:radial-gradient(ellipse 135vw 34vh at 0 0,rgba(2,3,7,.86) 30%,rgba(2,3,7,0)),linear-gradient(0deg,rgba(2,3,7,.88),rgba(2,3,7,0) 34%)}#top{flex-wrap:wrap;gap:0 16px}#sz{right:8px}}
 /* 관측 공책: 자리와 크기는 main.js 의 setLens 가 정한다 */
 #book{position:fixed;left:var(--bx);top:var(--by);width:var(--bw);height:var(--bh);display:flex;flex-direction:column;gap:4px;pointer-events:none}body:not(.eye) #book{visibility:hidden}#sheet{flex:1;min-height:0;width:100%;display:block;font-variant-numeric:tabular-nums}#blank{position:absolute;left:0;top:34px;margin:0;font-size:12.5px;color:#8b8d9b}#tie{min-height:32px}#b-tie{pointer-events:auto;font-size:14px;color:#f2a65a}
 @media(max-height:560px) and (min-aspect-ratio:1/1){#book{gap:0}#tie{min-height:24px}#b-tie{font-size:12px}#blank{top:24px;font-size:11.5px}}
 @media(max-aspect-ratio:1/1){#b-wide{order:1}body.wide:not([data-stage=home]) #head{top:40px}body.wide:not([data-stage=home]) h1{font-size:22px}body.wide #info1{margin:2px 0 0}body.wide #step{bottom:var(--sb);font-size:14px;line-height:1.45}body.wide:not([data-stage=home]) #msg{bottom:var(--sb)}body.wide #sz{right:var(--sx);bottom:var(--sy)}#book{gap:0}#tie{min-height:26px}#b-tie{font-size:12.5px;padding:3px 0}}
+/* 단추 사이의 빈 곳은 원의 끌기를 막지 않는다 */
+#top{pointer-events:none}#top button{pointer-events:auto}
+/* 낮은 가로 화면: 보기 단추를 둘째 줄로 내려 원과 겹치지 않게 한다 */
+@media(max-height:560px) and (min-aspect-ratio:1/1){#top{flex-wrap:wrap;justify-content:flex-end;gap:0 12px;max-width:260px}:is(#b-robot,#b-wide){order:1}}
+@media(max-height:340px) and (min-aspect-ratio:1/1){#eps{flex-wrap:nowrap;gap:0 8px;font-size:13px}#ctl{gap:14px;grid-template-columns:auto 1fr 1.15fr auto}.lab{font-size:10.5px;white-space:nowrap}#step{font-size:13px}#book .lab{display:none}}
 /* 세로 화면: 안내 글을 아래 손잡이 바로 위에 붙여 원을 키운다 */
-@media(max-aspect-ratio:1/1){#step{bottom:var(--sb,266px)}body:not(.wide) #sz{bottom:calc(var(--sb,266px) + 56px)}body:not([data-stage=home]) #msg{bottom:var(--sb,256px)}}
+@media(max-aspect-ratio:1/1){#step{bottom:var(--sb,266px)}body:not(.wide) #sz{bottom:var(--sz,324px)}body:not([data-stage=home]) #msg{bottom:var(--sb,256px)}}
 #robot{max-height:calc(100vh - 20px);overflow:auto}#r-c{position:sticky;bottom:0;background:#07090e}@media(max-height:560px) and (min-aspect-ratio:1/1){#robot[open]{grid-template-rows:minmax(0,calc(100vh - 20px));overflow:hidden}#r-f{width:min(calc((100vh - 20px)*4/3),calc(100vw - 250px))}#r-d{min-height:0;overflow-y:auto;box-sizing:border-box}}#r-d>*{flex-shrink:0}</style></head>
 <body data-stage="home"><canvas id="v" aria-label="밤 들판에 선 쌍안 망원경 GB-16"></canvas><div id="shade"></div><div id="dark"></div><div id="lens"><canvas id="eye" aria-label="접안렌즈로 본 하늘"></canvas></div><span id="near"></span>
 <div id="head"><h1 id="name"></h1><p id="info1"></p></div><p id="step" aria-live="polite"></p>

@@ -44806,11 +44806,11 @@ function u5() {
 			let e = tx.rows.length;
 			return tx.tied ? function() {
 				let e = {
-					front: "목성 앞을 지나고 있어",
-					behind: "목성 뒤에 있어",
-					shadow: "목성 그림자에 들어"
-				}, t = Object.keys(e).map((e) => [e, nx.moons.filter((t) => t.state === e).map((e) => e.n)]).filter((e) => e[1].length);
-				return "목성을 도는 위성 넷입니다. " + (t.length ? "지금 " + t.map(([t, n]) => o5(n.join(", "), "은", "는") + " " + e[t]).join(", ") + " 보이지 않습니다" : "가장 안쪽의 이오는 약 1.8일에 한 바퀴를 돕니다");
+					front: "목성 앞",
+					behind: "목성 뒤",
+					shadow: "목성 그림자"
+				}, t = Object.keys(e).map((t) => [e[t], nx.moons.filter((e) => e.state === t).map((e) => e.n)]).filter((e) => e[1].length);
+				return "목성을 도는 위성 넷입니다. " + (t.length ? t.map(([e, t]) => o5(t.join(", "), "은", "는") + " 지금 " + e).join(", ") + "에 있어 안 보입니다" : "가장 안쪽의 이오는 약 1.8일에 한 바퀴를 돕니다");
 			}() : e < 2 ? "목성 옆의 작은 점들을 보세요. 하루 뒤에는 어디에 있을까요?" : e < 4 ? "앞의 그림과 무엇이 달라졌나요? 며칠 더 지켜보세요" : e < 6 ? "점들이 목성에서 멀리 가지 않습니다. 왜 그럴까요?" : "공책에서 같은 위성끼리 이어 보세요";
 		}
 		return E8 ? $.ir && !d3("orionIR") ? "적외선 사진을 읽는 중입니다" : $.ir ? "적외선에서는 먼지에 가려졌던 별이 드러납니다" : $.photo ? S8 < 1 ? "빛을 모으는 중입니다" : e.g === 2 ? e.see : "빛을 오래 모으니 색이 보입니다" : $.D < 150 && !$.photo ? e.body === "Moon" ? e.see : "거울이 작아 " + (e.g === 2 ? "별이 낱낱이 나뉘지 않습니다" : e.body ? "자잘한 무늬가 뭉개집니다" : "거의 보이지 않습니다") + ". 거울을 키워 보세요" : e.g === 2 ? "별이 하나하나 보입니다. 사진을 찍어 색을 견줘 보세요" : mx() && $.f === 40 ? "눈에는 흐린 회색입니다. 사진을 찍어 보세요" : e.see : "또렷해졌습니다. 끌어서 가운데로 옮겨 보세요";
@@ -44851,28 +44851,28 @@ function m5() {
 		tx.rows.at(-1)?.t
 	].join();
 	e.dataset.key !== i && (e.dataset.key = i, e.setAttribute("viewBox", "0 0 " + t + " " + n), e.innerHTML = r ? function(e, t, n, r) {
-		let i = n < 200, a = i ? 32 : 62, o = i ? 10.5 : 12, s = (r - (i ? 32 : 20)) / 8, c = (a + n) / 2, l = (n - a) / 2 / fr, u = (e) => (c + e * l).toFixed(1), d = (e) => s * (e + .5), f = e.length - 1, p = "";
-		for (let e = 0; e <= 8; e++) p += `<path d="M0 ${(s * e).toFixed(1)}H${n}" stroke="rgba(243,241,234,.09)"/>`;
+		let i = n < 200, a = i ? 32 : 62, o = (r - (i ? 32 : 20)) / 8, s = Math.min(i ? 10.5 : 12, Math.max(9.5, o * .84)), c = (a + n) / 2, l = (n - a) / 2 / fr, u = (e) => (c + e * l).toFixed(1), d = (e) => o * (e + .5), f = e.length - 1, p = "";
+		for (let e = 0; e <= 8; e++) p += `<path d="M0 ${(o * e).toFixed(1)}H${n}" stroke="rgba(243,241,234,.09)"/>`;
 		if (t && pr.forEach((t, n) => {
 			let r = "";
 			e.slice(0, -1).forEach((t, i) => hr(t, e[i + 1]).forEach(([e, t]) => {
-				r += (r ? "L" : "M") + u(t[n]) + " " + (d(i) + e * s).toFixed(1);
+				r += (r ? "L" : "M") + u(t[n]) + " " + (d(i) + e * o).toFixed(1);
 			})), p += `<path class="way" d="${r}" fill="none" stroke="${t}" stroke-width="${n ? 1 : 1.7}"${n === 1 ? " stroke-dasharray=\"3 2.5\"" : ""} opacity="${n ? .75 : 1}"/>`;
 		}), e.forEach((e, n) => {
-			p += `<g class="night"><text x="0" font-size="${o}" y="${(d(n) + 4).toFixed(1)}" fill="${n === f ? "#f3f1ea" : "#a9abb8"}">${mr(e.t, i)}</text><circle cx="${u(0)}" cy="${d(n)}" r="${Math.max(2.7, 23 * l).toFixed(1)}" fill="#04060b" stroke="#f3f1ea" stroke-width="1.2"/>${e.at.map((e, r) => e.state === "seen" ? `<circle class="dot" cx="${u(e.u)}" cy="${d(n)}" r="${(1.5 + Math.max(0, 6.1 - e.mag) * .5).toFixed(2)}" fill="${t ? pr[r] : "#f3f1ea"}"/>` : "").join("")}</g>`;
+			p += `<g class="night"><text x="0" font-size="${s}" y="${(d(n) + 4).toFixed(1)}" fill="${n === f ? "#f3f1ea" : "#a9abb8"}">${mr(e.t, i)}</text><circle cx="${u(0)}" cy="${d(n)}" r="${Math.max(2.7, 23 * l).toFixed(1)}" fill="#04060b" stroke="#f3f1ea" stroke-width="1.2"/>${e.at.map((e, r) => e.state === "seen" ? `<circle class="dot" cx="${u(e.u)}" cy="${d(n)}" r="${(1.5 + Math.max(0, 6.1 - e.mag) * .5).toFixed(2)}" fill="${t ? pr[r] : "#f3f1ea"}"/>` : "").join("")}</g>`;
 		}), t) {
 			let t = e[f].at.map((e, t) => ({
 				n: e.n,
 				j: t,
 				x: +u(e.u),
-				w: e.n.length * o * .95 + 7
-			})).sort((e, t) => e.x - t.x), r = t.reduce((e, t) => e + t.w, 0) > n ? 2 : 1, i = d(f) + s / 2;
+				w: e.n.length * s * .95 + 7
+			})).sort((e, t) => e.x - t.x), r = t.reduce((e, t) => e + t.w, 0) > n ? 2 : 1, i = d(f) + o / 2;
 			for (let a = 0; a < r; a++) {
-				let s = t.filter((e, t) => t % r === a), c = 0;
-				for (let e of s) e.x = Math.max(e.x, c + e.w / 2), c = e.x + e.w / 2;
+				let o = t.filter((e, t) => t % r === a), c = 0;
+				for (let e of o) e.x = Math.max(e.x, c + e.w / 2), c = e.x + e.w / 2;
 				c = n;
-				for (let e of s.reverse()) e.x = Math.min(e.x, c - e.w / 2), c = e.x - e.w / 2;
-				for (let t of s) p += (r > 1 ? "" : `<path d="M${u(e[f].at[t.j].u)} ${(d(f) + 4).toFixed(1)}L${t.x.toFixed(1)} ${(i + 3).toFixed(1)}" stroke="${pr[t.j]}" opacity=".45"/>`) + `<text class="name" font-size="${o}" x="${t.x.toFixed(1)}" y="${(i + 14 + a * 12).toFixed(1)}" text-anchor="middle" fill="${pr[t.j]}">${t.n}</text>`;
+				for (let e of o.reverse()) e.x = Math.min(e.x, c - e.w / 2), c = e.x - e.w / 2;
+				for (let t of o) p += (r > 1 ? "" : `<path d="M${u(e[f].at[t.j].u)} ${(d(f) + 4).toFixed(1)}L${t.x.toFixed(1)} ${(i + 3).toFixed(1)}" stroke="${pr[t.j]}" opacity=".45"/>`) + `<text class="name" font-size="${s}" x="${t.x.toFixed(1)}" y="${(i + 14 + a * 12).toFixed(1)}" text-anchor="middle" fill="${pr[t.j]}">${t.n}</text>`;
 			}
 		}
 		return p;
@@ -44888,38 +44888,47 @@ for (let e of gn.eps) {
 	let t = document.createElement("button");
 	t.dataset.f = e, t.textContent = e, t.onclick = () => Tx(e), Q("eps").append(t);
 }
-var h5 = (e = C8) => {
+var h5 = (e = C8, t) => {
+	if (_8 && d5 && !t) return;
 	C8 = a8(e, .45, 1), n5 = $.wide;
-	let t = innerWidth, n = innerHeight, r = t < n, i = document.documentElement.style, a = (e) => {
-		for (let t in e) i.setProperty("--" + t, e[t] + "px");
+	let n = innerWidth, r = innerHeight, i = n < r, a = document.documentElement.style, o = (e) => {
+		for (let t in e) a.setProperty("--" + t, e[t] + "px");
 	};
-	r && a({ sb: n - Q("ctl").getBoundingClientRect().top + 10 });
-	let o = parseFloat(getComputedStyle(Q("step")).bottom) || 112, s = r ? 46 : n <= 560 ? 22 : 28, c = r ? Q("head").getBoundingClientRect().bottom + 8 : 8, l = n - o - s - 6, u = l - c, d = n5 && r && t / n > .48, f = n5 && r && !d, p = f ? a8(u * .4, 150, 230) : 0, m = r && !n5 && $.target && _n($).near ? 22 : 0, h = d ? Math.min(u - 34, t * .5) : Math.min(u - p - m - (f ? 12 : 0), t * (r ? .94 : .62)), g = (c + l - m) / 2, _ = Q("sz").getBoundingClientRect(), v = h;
-	if (r && !n5) for (; v > 60 && Math.hypot(Math.max(_.left + 8 - t / 2, 0), Math.max(_.top + 6 - g, 0)) < v / 2 + 2;) v -= 2;
-	let y = d ? 14 + v / 2 : t / 2, b = n5 && r ? c + v / 2 : g;
-	if (a({
-		d: v * C8,
-		cy: b,
-		cx: y
+	if (i) {
+		let e = r - Q("ctl").getBoundingClientRect().top + 10;
+		o({
+			sb: e,
+			sz: e + Math.max(46, Q("step").offsetHeight + 2) + 2
+		});
+	}
+	let s = parseFloat(getComputedStyle(Q("step")).bottom) || 112, c = i ? Math.max(46, Q("step").offsetHeight + 2) : r <= 560 ? 22 : 28, l = i ? Q("head").getBoundingClientRect().bottom + 8 : 8, u = r - s - c - 6, d = u - l, f = n5 && i && n / r > .48, p = n5 && i && !f, m = p ? a8(d * .4, 150, 230) : 0, h = i && !n5 && $.target && _n($).near ? 22 : 0, g = f ? Math.min(d - 34, n * .5) : Math.min(d - m - h - (p ? 12 : 0), n * (i ? .94 : .62)), _ = (l + u - h) / 2, v = Q("sz").getBoundingClientRect();
+	wall = [...i && !n5 ? [v] : [], ...i ? [] : [...Q("top").children].filter((e) => e.offsetWidth).map((e) => e.getBoundingClientRect())];
+	let y = g;
+	if (!n5 || !i) for (; y > 60 && wall.some((e) => Math.hypot(Math.max(e.left - n / 2, n / 2 - e.right, 0), Math.max(e.top - _, _ - e.bottom, 0)) < y / 2 + 1.5);) --y;
+	let b = f ? 14 + y / 2 : n / 2, x = n5 && i ? l + y / 2 : _;
+	if (o({
+		d: y * C8,
+		cy: x,
+		cx: b
 	}), d5 = {
-		d: v * C8,
-		cx: y,
-		cy: b,
-		low: f ? l - p : l,
-		side: d ? {
+		d: y * C8,
+		cx: b,
+		cy: x,
+		low: p ? u - m : u,
+		side: f ? {
 			x: 14,
-			w: v,
-			y: c + v + 38
+			w: y,
+			y: l + y + 38
 		} : null
 	}, n5) {
-		let e = r ? 18 : n <= 560 ? 20 : 40, i = d ? 14 + v + 12 : f ? e : Math.max(y + v * C8 / 2 + 60, t - e - 290), o = d ? c : f ? l - p : Q("top").getBoundingClientRect().bottom + 12;
-		a({
-			bx: i,
-			by: o,
-			bw: t - e - i,
-			bh: Math.min(l - o, 470),
-			sx: d ? t - y - 44 : 8,
-			sy: d ? n - c - v - 32 : n - l + p + 4
+		let e = i ? 18 : r <= 560 ? 20 : 40, t = f ? 14 + y + 12 : p ? e : Math.max(b + y * C8 / 2 + 60, n - e - 290), a = f ? l : p ? u - m : Q("top").getBoundingClientRect().bottom + 12;
+		o({
+			bx: t,
+			by: a,
+			bw: n - e - t,
+			bh: Math.min(u - a, 470),
+			sx: f ? n - b - 44 : 8,
+			sy: f ? r - l - y - 32 : r - u + m + 4
 		}), $.target && m5();
 	}
 	Q("z-").disabled = C8 <= .451, Q("z+").disabled = C8 >= .999, p5(), T8 = !0;
