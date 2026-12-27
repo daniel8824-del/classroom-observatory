@@ -44740,7 +44740,7 @@ function Ex(e, t) {
 	y8 = [a8(y8[0] + e * n, -r, r), a8(y8[1] + t * n, -r, r)], !E8 && Math.hypot(...y8) < n * .07 && (E8 = !0), r5 = 0, u5();
 }
 function e5(e) {
-	$.target !== "jup" || vx || ($.wide = e, Cx() && (y8 = [0, 0]), Math.hypot(...y8) < _n($).view * .07 && (E8 = !0), r5 = 0, u5());
+	$.target !== "jup" || vx || ($.wide = e, Cx() && (y8 = [0, 0]), Math.hypot(...y8) < _n($).view * .07 && (E8 = !0), r5 = 0, u5(), _8 && h5(C8, !0));
 }
 var t5 = () => nx.moons.filter((e) => e.state === "seen" && Math.hypot(e.x + y8[0] * 3600, e.y - y8[1] * 3600) > _n($).fov * 1800).length, n5 = !1, r5 = 0, i5 = (e) => {
 	Q("step").textContent = e, r5 = performance.now() + 2600, setTimeout(() => u5(), 2700);
@@ -44890,48 +44890,49 @@ for (let e of gn.eps) {
 }
 var h5 = (e = C8, t) => {
 	if (_8 && d5 && !t) return;
-	C8 = a8(e, .45, 1), n5 = $.wide;
-	let n = innerWidth, r = innerHeight, i = n < r, a = document.documentElement.style, o = (e) => {
-		for (let t in e) a.setProperty("--" + t, e[t] + "px");
+	let n = $.stage !== "home" && !document.body.classList.contains("eye");
+	n && document.body.classList.add("eye"), C8 = a8(e, .45, 1), n5 = $.wide;
+	let r = innerWidth, i = innerHeight, a = r < i, o = document.documentElement.style, s = (e) => {
+		for (let t in e) o.setProperty("--" + t, e[t] + "px");
 	};
-	if (i) {
-		let e = r - Q("ctl").getBoundingClientRect().top + 10;
-		o({
+	if (a) {
+		let e = i - Q("ctl").getBoundingClientRect().top + 10;
+		s({
 			sb: e,
 			sz: e + Math.max(46, Q("step").offsetHeight + 2) + 2
 		});
 	}
-	let s = parseFloat(getComputedStyle(Q("step")).bottom) || 112, c = i ? Math.max(46, Q("step").offsetHeight + 2) : r <= 560 ? 22 : 28, l = i ? Q("head").getBoundingClientRect().bottom + 8 : 8, u = r - s - c - 6, d = u - l, f = n5 && i && n / r > .48, p = n5 && i && !f, m = p ? a8(d * .4, 150, 230) : 0, h = i && !n5 && $.target && _n($).near ? 22 : 0, g = f ? Math.min(d - 34, n * .5) : Math.min(d - m - h - (p ? 12 : 0), n * (i ? .94 : .62)), _ = (l + u - h) / 2, v = Q("sz").getBoundingClientRect();
-	wall = [...i && !n5 ? [v] : [], ...i ? [] : [...Q("top").children].filter((e) => e.offsetWidth).map((e) => e.getBoundingClientRect())];
-	let y = g;
-	if (!n5 || !i) for (; y > 60 && wall.some((e) => Math.hypot(Math.max(e.left - n / 2, n / 2 - e.right, 0), Math.max(e.top - _, _ - e.bottom, 0)) < y / 2 + 1.5);) --y;
-	let b = f ? 14 + y / 2 : n / 2, x = n5 && i ? l + y / 2 : _;
-	if (o({
-		d: y * C8,
-		cy: x,
-		cx: b
+	let c = parseFloat(getComputedStyle(Q("step")).bottom) || 112, l = a ? Math.max(46, Q("step").offsetHeight + 2) : i <= 560 ? 22 : 28, u = a ? Q("head").getBoundingClientRect().bottom + 8 : 8, d = i - c - l - 6, f = d - u, p = n5 && a && r / i > .48, m = n5 && a && !p, h = m ? a8(f * .4, 150, 230) : 0, g = a && !n5 && $.target && _n($).near ? 22 : 0, _ = p ? Math.min(f - 34, r * .5) : Math.min(f - h - g - (m ? 12 : 0), r * (a ? .94 : .62)), v = (u + d - g) / 2, y = Q("sz").getBoundingClientRect();
+	wall = [...a && !n5 ? [y] : [], ...a ? [] : [...Q("top").children].filter((e) => e.offsetWidth).map((e) => e.getBoundingClientRect())];
+	let b = _;
+	if (!n5 || !a) for (; b > 60 && wall.some((e) => Math.hypot(Math.max(e.left - r / 2, r / 2 - e.right, 0), Math.max(e.top - v, v - e.bottom, 0)) < b / 2 + 1.5);) --b;
+	let x = p ? 14 + b / 2 : r / 2, S = n5 && a ? u + b / 2 : v;
+	if (s({
+		d: b * C8,
+		cy: S,
+		cx: x
 	}), d5 = {
-		d: y * C8,
-		cx: b,
-		cy: x,
-		low: p ? u - m : u,
-		side: f ? {
+		d: b * C8,
+		cx: x,
+		cy: S,
+		low: m ? d - h : d,
+		side: p ? {
 			x: 14,
-			w: y,
-			y: l + y + 38
+			w: b,
+			y: u + b + 38
 		} : null
 	}, n5) {
-		let e = i ? 18 : r <= 560 ? 20 : 40, t = f ? 14 + y + 12 : p ? e : Math.max(b + y * C8 / 2 + 60, n - e - 290), a = f ? l : p ? u - m : Q("top").getBoundingClientRect().bottom + 12;
-		o({
+		let e = a ? 18 : i <= 560 ? 20 : 40, t = p ? 14 + b + 12 : m ? e : Math.max(x + b * C8 / 2 + 60, r - e - 290), n = p ? u : m ? d - h : Q("top").getBoundingClientRect().bottom + 12;
+		s({
 			bx: t,
-			by: a,
-			bw: n - e - t,
-			bh: Math.min(u - a, 470),
-			sx: f ? n - b - 44 : 8,
-			sy: f ? r - l - y - 32 : r - u + m + 4
+			by: n,
+			bw: r - e - t,
+			bh: Math.min(d - n, 470),
+			sx: p ? r - x - 44 : 8,
+			sy: p ? i - u - b - 32 : i - d + h + 4
 		}), $.target && m5();
 	}
-	Q("z-").disabled = C8 <= .451, Q("z+").disabled = C8 >= .999, p5(), T8 = !0;
+	Q("z-").disabled = C8 <= .451, Q("z+").disabled = C8 >= .999, p5(), n && document.body.classList.remove("eye"), T8 = !0;
 };
 Q("knob").oninput = (e) => {
 	b8 = +e.target.value, px() && (b8 = x8), r5 = 0, u5();
@@ -45041,7 +45042,7 @@ function y5(e) {
 	v5 = e, T8 && (T8 = !1, _5(t));
 }
 var b5 = () => {
-	h5(C8), $.target && u5(), ax.size(innerWidth, innerHeight);
+	$.target && u5(), h5(C8, !0), ax.size(innerWidth, innerHeight);
 };
 addEventListener("resize", b5);
 var x5 = () => ({
