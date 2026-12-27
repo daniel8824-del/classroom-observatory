@@ -44796,7 +44796,7 @@ function u5() {
 		n,
 		dx(u8),
 		i
-	]).join("\n"), performance.now() > r5 && (Q("step").textContent = function() {
+	]).join("\n"), Q("by").textContent = $.wide && innerWidth < innerHeight ? i : "", performance.now() > r5 && (Q("step").textContent = function() {
 		let e = vn[$.target];
 		if ($.stage === "slew") return "망원경을 돌리는 중입니다";
 		if (_8) return "";
