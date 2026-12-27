@@ -18,6 +18,8 @@ export function where(id, t) { const g = TARGETS[id]; let ra = g.ra / 15, dec = 
 const SUN = new Map(), sunAlt = (t) => { const k = Math.round(+t / 6e4); if (!SUN.has(k)) SUN.set(k, sun0(t)); return SUN.get(k); }, sun0 = (t) => { const e = A.Equator('Sun', t, OBS, true, true); return A.Horizon(t, OBS, e.ra, e.dec, 'normal').altitude; };
 /** 지금부터 하루 안에서 어둡고 그 천체가 높이 뜬 첫 때 */
 export function bestTime(id, now) { let hi = null, dark = false; for (let m = 0; m < 1440; m += 10) { const t = new Date(+now + m * 6e4); if (sunAlt(t) > -10) { if (dark) break; continue; } dark = true; const a = where(id, t).alt; if (a > 28) return t; if (!hi || a > hi.a) hi = { a, t }; } return hi ? hi.t : now; }
+/** 같은 시각의 다음 날. 그때 낮거나 날이 밝으면 그 밤(서울 낮 열두 시부터 하루)의 잘 보이는 때. 그 밤에 볼 수 없으면 null */
+export function nextNight(id, t) { const n = +t + 864e5, up = (d) => where(id, d).alt >= 15, same = new Date(n); if (sunAlt(same) < -10 && up(same)) return same; const best = bestTime(id, new Date(Math.floor((n - 108e5) / 864e5) * 864e5 + 108e5)); return up(best) ? best : null; }
 /** 오늘 밤 가장 좋은 때와 볼 수 있는지 */
 export function tonight(id, now) { const t = bestTime(id, now), a = where(id, t).alt; return { t, up: a >= 15 && !(id === 'moon' && Math.cos(phase(t) * R) > 0.94) }; }
 export const phase = (t) => A.MoonPhase(t); // 0 삭, 90 상현, 180 보름
