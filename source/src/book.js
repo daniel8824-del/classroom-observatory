@@ -3,7 +3,7 @@ import { moons, tilt, along } from './moons.js';
 export const NIGHTS = 8, night = (t) => { const d = new Date(t), k = tilt(d); return { t: +d, at: moons(d).map((m) => ({ ...m, u: along(m, k) })) }; };
 const HALF = 640, INK = ['#f2a65a', '#ffd0a0', '#f3f1ea', '#8b8d9b'], date = (t, short) => new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: short ? 'numeric' : 'long', day: 'numeric' }).format(t).replace(/^(\d+)\. (\d+)\.$/, '$1/$2');
 /** 두 밤 사이에 위성이 지나간 길. 한 시간마다 셈한다 */
-const way = (a, b) => { if (a.next !== b.t) { const n = Math.round((b.t - a.t) / 36e5); a.next = b.t; a.way = Array.from({ length: n + 1 }, (_, i) => [i / n, night(a.t + (i / n) * (b.t - a.t)).at.map((m) => m.u)]); } return a.way; };
+const way = (a, b) => { if (a.next !== b.t) { const n = Math.max(1, Math.round((b.t - a.t) / 36e5)); a.next = b.t; a.way = Array.from({ length: n + 1 }, (_, i) => [i / n, night(a.t + (i / n) * (b.t - a.t)).at.map((m) => m.u)]); } return a.way; };
 /** 공책 한 쪽을 svg 글로. rows 는 밤, tied 면 같은 위성끼리 잇고 이름을 붙인다 */
 export function page(rows, tied, w, h) {
   const short = w < 200, left = short ? 32 : 62, fs = short ? 10.5 : 12, foot = short ? 32 : 20, step = (h - foot) / NIGHTS, mid = (left + w) / 2, k = (w - left) / 2 / HALF, X = (u) => (mid + u * k).toFixed(1), Y = (i) => step * (i + 0.5), last = rows.length - 1; let s = '';
