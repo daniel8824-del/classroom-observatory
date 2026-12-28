@@ -5,4 +5,7 @@ export const CREDIT = {
   orion: 'NASA, ESA, M. Robberto (STScI/ESA), Hubble Orion Treasury', orionIR: '2MASS, UMass, IPAC/Caltech, NASA, NSF',
   m57: PS1, m1: PS1, m37: PS1, n869: PS1, m27: PS1 + ' / ' + DSS, m33: DSS, m82: SDSS + ' / ' + PS1, m104: SDSS + ' / ' + PS1,
   m97: SDSS, m13: SDSS, m2: SDSS, m51: SDSS, m101: SDSS, m81: SDSS, n4565: SDSS,
+  mars: 'NASA, USGS Astrogeology',
 };
+/** 화면에 적는 한 줄. 금성은 사진이 아니라 셈해서 그린 것이다 */
+export const shot = (k) => (k === 'ven' ? '그림: 그날의 모양과 크기를 셈해 그림' : '사진: ' + CREDIT[k]);

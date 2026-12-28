@@ -91,6 +91,10 @@ sat.js        토성. Credit: NASA, ESA, STScI, A. Simon (NASA-GSFC). CC BY 4.0
               https://esahubble.org/images/heic2312a/  https://creativecommons.org/licenses/by/4.0/
 jup.js        목성(OPAL 2024). Science: NASA, ESA, Amy Simon (NASA-GSFC). Image Processing: Joseph DePasquale (STScI)
               https://science.nasa.gov/asset/hubble/jupiter-opal-2024/
+mars.js       화성. NASA, USGS Astrogeology. Viking Colorized Global Mosaic MDIM 2.1 (바이킹 탐사선이 1970년대에 찍은 지도). 공공 영역, 이용 제한 없음
+              https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m
+              고친 것: 색에서 푸른 기운을 조금 덜고, 둘레의 흰 줄을 옆 칸으로 메움 (2026-12-28)
+(금성은 사진이 없다. 그날의 모양과 크기를 astronomy-engine 으로 셈해 그린다)
 orion.js      오리온성운. NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team
               https://commons.wikimedia.org/wiki/File:Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg
 orionIR.js    오리온성운 적외선. 2MASS: This publication makes use of data products from the Two Micron All Sky Survey,
