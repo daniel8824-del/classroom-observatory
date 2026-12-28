@@ -84,6 +84,8 @@ npm run build
 
 ## 이용 조건
 
+> **이 저장소는 비영리로만 통째로 쓸 수 있습니다.** MIT는 코드에만 해당하고, 일부 사진과 별 자료는 비영리 조건입니다. 유료 수업이나 상품에 쓰려면 아래의 비영리 자료를 다른 것으로 바꿔야 합니다.
+
 - **코드**: MIT. 자유롭게 쓰고 고칠 수 있습니다. [LICENSE](LICENSE)
 - **망원경 모형**: [GB-16](https://github.com/kfost-source/gb16-gregorian-binoscope) © 2026 Kurt Foster, CERN-OHL-P-2.0. 2026-12-26 웹에 맞게 고쳤습니다.
 - **천체 사진**: 사진마다 조건이 다릅니다. 삼각형자리은하 두 장(`sky/m33.js`, `m33W.js`)과 아령성운 한 장(`m27.js`)은 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 입니다. **비영리로만 쓸 수 있고**, 고쳐서 나눌 때도 같은 조건이어야 합니다. 별을 지운 사진 `sky/m33E.js`, `m33EW.js`, `m27E.js`, `m27EW.js` 도 같습니다. 그래서 이 저장소를 통째로 팔 수 없습니다.
