@@ -1,13 +1,14 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { GLB } from './gb16.data.js';
+import { model } from './files.js';
+import { skin, smooth, SHELL } from './skin.js';
 // GB-16 쌍안 망원경. © 2026 Kurt Foster, CERN-OHL-P-2.0. 원본 .blend 에서 모양을 바꾸지 않고 삼각형 수만 줄였다
 const bytes = (s) => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
-/** 탄소섬유 무늬: 원본 재질 cf_gloss 는 블렌더 노드라 웹용으로 다시 그렸다 */
+/** 모형을 읽어 겉면(skin.js)을 입힌다 */
 export async function makeScope() {
-  const L = new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder); const { scene } = await L.parseAsync(bytes(GLB), ''), az = scene.getObjectByName('gb16_az'), ota = scene.getObjectByName('gb16_ota'), light = scene.getObjectByName('ota_light'), mats = {};
-  scene.traverse((o) => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; const n = o.material.name; if (!mats[n]) { const m = o.material, p = new THREE.MeshPhysicalMaterial({ name: n, color: m.color, roughness: m.roughness, metalness: m.metalness }); if (n === 'cf_gloss') { p.color.set('#121318'); p.roughness = 0.42; p.metalness = 0.35; p.clearcoat = 1; p.clearcoatRoughness = 0.06; } if (n === 'paint_white') { p.clearcoat = 0.4; p.clearcoatRoughness = 0.2; } if (n === 'mirror_coat') { p.roughness = 0.02; } if (n === 'lens_coated') { p.color.set('#2a1c3c'); p.roughness = 0.03; p.metalness = 0.6; p.clearcoat = 1; } if (n === 'ray_glow') { p.emissive = new THREE.Color('#ffb35a'); p.emissiveIntensity = 1.4; p.transparent = true; p.opacity = 0.5; p.depthWrite = false; } mats[n] = p; } o.material = mats[n]; });
+  const L = new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder); const { scene } = await L.parseAsync(bytes(await model()), ''), az = scene.getObjectByName('gb16_az'), ota = scene.getObjectByName('gb16_ota'), light = scene.getObjectByName('ota_light'), mats = {};
+  scene.traverse((o) => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; const m = o.material, n = m.name; if (SHELL.has(n)) smooth(o); o.material = mats[n] ??= skin(new THREE.MeshPhysicalMaterial({ name: n, color: m.color, roughness: m.roughness, metalness: m.metalness })); });
   if (light) light.visible = false; scene.updateMatrixWorld(true);
   // 접안렌즈: 선반의 자리(home)와 꽂는 자리(seat). 값은 원본 모형에서 잰 것이다(tools/export.py 의 SEAT · TRAY)
   const V = (x, y, z) => new THREE.Vector3(x, y, z), Y = V(0, 1, 0), tilt = new THREE.Quaternion().setFromUnitVectors(Y, V(0, -1, -1).normalize()), HOME = { 40: [[0.15771, -0.41036], [0.17462, -0.35891]], 32: [[0.17398, -0.29744], [0.156, -0.24636]], 24: [[0.1184, -0.1985], [0.072, -0.1683]], 19: [[0.01296, -0.15347], [-0.04102, -0.15782]], 13: [[-0.09744, -0.18223], [-0.13755, -0.21861]], 10: [[-0.16735, -0.27237], [-0.17695, -0.32567]] }, eps = [];
