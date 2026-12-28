@@ -1,0 +1,4 @@
+import * as THREE from 'three';import * as A from 'astronomy-engine';import {makeMoon,moonPose} from '/tmp/obs/work/source/src/moon.js';
+window.A=A;window.pose=(t,la,lo,h)=>{const p=moonPose(new Date(t),new A.Observer(la,lo,h));return p};
+const R=new THREE.WebGLRenderer({preserveDrawingBuffer:true});const M=makeMoon(R,()=>{});const sc=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);const m=new THREE.ShaderMaterial({uniforms:{t:{value:null}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'varying vec2 u;uniform sampler2D t;void main(){gl_FragColor=vec4(texture2D(t,u).rgb,1.);}'});sc.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),m));
+window.shot=async(t,la,lo,h,z)=>{await M.load();m.uniforms.t.value=M.face(window.pose(t,la,lo,h),2048);R.setSize(z,z,false);R.setRenderTarget(null);R.render(sc,cam);return R.domElement.toDataURL('image/png')};window.ok=1;

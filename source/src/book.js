@@ -1,29 +1,29 @@
 import { moons, tilt, along } from './moons.js';
 import { face, above } from './planets.js';
-import { where } from './sky.js';
+import { where, zone } from './sky.js';
 // 관측 공책: 밤마다 한 줄, 가운데 동그라미는 목성이고 양옆의 점은 그때 보인 위성이다. 갈릴레이가 1610년 1월에 그린 공책의 방식
 export const NIGHTS = 8, night = (t) => { const d = new Date(t), k = tilt(d); return { t: +d, at: moons(d).map((m) => ({ ...m, u: along(m, k) })) }; };
-const HALF = 640, INK = ['#f2a65a', '#ffd0a0', '#f3f1ea', '#8b8d9b'], date = (t, short) => new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: short ? 'numeric' : 'long', day: 'numeric' }).format(t).replace(/^(\d+)\. (\d+)\.$/, '$1/$2');
+const HALF = 640, INK = ['#f2a65a', '#ffd0a0', '#f3f1ea', '#8b8d9b'], date = (t, short, tz) => new Intl.DateTimeFormat('ko-KR', { timeZone: tz, month: short ? 'numeric' : 'long', day: 'numeric' }).format(t).replace(/^(\d+)\. (\d+)\.$/, '$1/$2');
 /** 두 밤 사이에 위성이 지나간 길. 한 시간마다 셈한다 */
 const way = (a, b) => { if (a.next !== b.t) { const n = Math.max(1, Math.round((b.t - a.t) / 36e5)); a.next = b.t; a.way = Array.from({ length: n + 1 }, (_, i) => [i / n, night(a.t + (i / n) * (b.t - a.t)).at.map((m) => m.u)]); } return a.way; };
 /** 공책 한 쪽을 svg 글로. rows 는 밤, tied 면 같은 위성끼리 잇고 이름을 붙인다 */
-export function page(rows, tied, w, h) {
+export function page(rows, tied, w, h, tz) {
   const short = w < 200, left = short ? 32 : 62, foot = short ? 32 : 20, step = (h - foot) / NIGHTS, fs = Math.min(short ? 10.5 : 12, Math.max(9.5, step * 0.84)), mid = (left + w) / 2, k = (w - left) / 2 / HALF, X = (u) => (mid + u * k).toFixed(1), Y = (i) => step * (i + 0.5), last = rows.length - 1; let s = '';
   for (let i = 0; i <= NIGHTS; i++) s += `<path d="M0 ${(step * i).toFixed(1)}H${w}" stroke="rgba(243,241,234,.09)"/>`;
   if (tied) INK.forEach((c, j) => { let d = ''; rows.slice(0, -1).forEach((a, i) => way(a, rows[i + 1]).forEach(([f, u]) => { d += (d ? 'L' : 'M') + X(u[j]) + ' ' + (Y(i) + f * step).toFixed(1); })); s += `<path class="way" d="${d}" fill="none" stroke="${c}" stroke-width="${j ? 1 : 1.7}"${j === 1 ? ' stroke-dasharray="3 2.5"' : ''} opacity="${j ? 0.75 : 1}"/>`; });
-  rows.forEach((r, i) => { s += `<g class="night"><text x="0" font-size="${fs}" y="${(Y(i) + 4).toFixed(1)}" fill="${i === last ? '#f3f1ea' : '#a9abb8'}">${date(r.t, short)}</text><circle cx="${X(0)}" cy="${Y(i)}" r="${Math.max(2.7, 23 * k).toFixed(1)}" fill="#04060b" stroke="#f3f1ea" stroke-width="1.2"/>${r.at.map((m, j) => (m.state === 'seen' ? `<circle class="dot" cx="${X(m.u)}" cy="${Y(i)}" r="${(1.5 + Math.max(0, 6.1 - m.mag) * 0.5).toFixed(2)}" fill="${tied ? INK[j] : '#f3f1ea'}"/>` : '')).join('')}</g>`; });
+  rows.forEach((r, i) => { s += `<g class="night"><text x="0" font-size="${fs}" y="${(Y(i) + 4).toFixed(1)}" fill="${i === last ? '#f3f1ea' : '#a9abb8'}">${date(r.t, short, tz)}</text><circle cx="${X(0)}" cy="${Y(i)}" r="${Math.max(2.7, 23 * k).toFixed(1)}" fill="#04060b" stroke="#f3f1ea" stroke-width="1.2"/>${r.at.map((m, j) => (m.state === 'seen' ? `<circle class="dot" cx="${X(m.u)}" cy="${Y(i)}" r="${(1.5 + Math.max(0, 6.1 - m.mag) * 0.5).toFixed(2)}" fill="${tied ? INK[j] : '#f3f1ea'}"/>` : '')).join('')}</g>`; });
   if (tied) { /* 이름은 마지막 밤 아래에. 겹치지 않게 옆으로 밀고, 한 줄에 다 안 들어가면 두 줄로 */ const L = rows[last].at.map((m, j) => ({ n: m.n, j, x: +X(m.u), w: m.n.length * fs * 0.95 + 7 })).sort((a, b) => a.x - b.x), tiers = L.reduce((a, l) => a + l.w, 0) > w ? 2 : 1, y = Y(last) + step / 2; for (let q = 0; q < tiers; q++) { const G = L.filter((_, i) => i % tiers === q); let x = 0; for (const l of G) { l.x = Math.max(l.x, x + l.w / 2); x = l.x + l.w / 2; } x = w; for (const l of G.reverse()) { l.x = Math.min(l.x, x - l.w / 2); x = l.x - l.w / 2; } for (const l of G) s += (tiers > 1 ? '' : `<path d="M${X(rows[last].at[l.j].u)} ${(Y(last) + 4).toFixed(1)}L${l.x.toFixed(1)} ${(y + 3).toFixed(1)}" stroke="${INK[l.j]}" opacity=".45"/>`) + `<text class="name" font-size="${fs}" x="${l.x.toFixed(1)}" y="${(y + 14 + q * 12).toFixed(1)}" text-anchor="middle" fill="${INK[l.j]}">${l.n}</text>`; } }
   return s;
 }
 // 금성의 공책: 두 달마다 한 줄. 그날의 모양과 크기를 모두 같은 자로 그린다. 북쪽이 위, 동쪽이 왼쪽
-const kst = (t, o) => new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', ...o }).format(t), month = (t) => kst(t, { year: '2-digit', month: 'numeric' }).replace(/^(\d+)\. (\d+)\.$/, '$1/$2'), WARM = '#fff3d6';
-export const venus = (t) => { const f = face('Venus', t); return { t: +t, arcsec: where('ven', t).arcsec, lit: f.lit, limb: f.limb, dawn: +kst(t, { hour: 'numeric', hourCycle: 'h23' }).replace(/\D/g, '') < 12, ...above(t) }; };
+const local = (t, o) => new Intl.DateTimeFormat('ko-KR', { timeZone: zone(), ...o }).format(t), month = (t) => local(t, { year: '2-digit', month: 'numeric' }).replace(/^(\d+)\. (\d+)\.$/, '$1/$2'), WARM = '#fff3d6';
+export const venus = (t) => { const f = face('Venus', t); return { t: +t, arcsec: where('ven', t).arcsec, lit: f.lit, limb: f.limb, dawn: +local(t, { hour: 'numeric', hourCycle: 'h23' }).replace(/\D/g, '') < 12, ...above(t) }; };
 /** 빛나는 부분만. 밝은 쪽을 위로 그린 뒤 방향각만큼 시계 반대로 돌린다 */
 const shape = (v, r) => `<path class="disc" transform="rotate(${(-v.limb).toFixed(1)})" d="M${-r} 0A${r} ${r} 0 0 1 ${r} 0A${r} ${(r * Math.abs(2 * v.lit - 1)).toFixed(2)} 0 0 ${v.lit > 0.5 ? 1 : 0} ${-r} 0Z" fill="${WARM}"/>`;
 export function phases(rows, w, h) {
   const narrow = w < 240, step = h / NIGHTS, fs = Math.min(narrow ? 11 : 12.5, Math.max(9.5, step * 0.6)), k = (step * 0.86) / Math.max(44, ...rows.map((v) => v.arcsec)), Y = (i) => step * (i + 0.5); let s = '';
   for (let i = 0; i <= NIGHTS; i++) s += `<path d="M0 ${(step * i).toFixed(1)}H${w}" stroke="rgba(243,241,234,.09)"/>`;
-  rows.forEach((v, i) => { const c = i === rows.length - 1 ? '#f3f1ea' : '#a9abb8', y = (Y(i) + fs * 0.35).toFixed(1); s += `<g class="night"><text x="0" font-size="${fs}" y="${y}" fill="${c}">${narrow ? kst(v.t, { year: '2-digit', month: 'numeric', day: 'numeric' }).replace(/\. /g, '/').replace('.', '') : kst(v.t, { year: 'numeric', month: 'long', day: 'numeric' })}</text><g transform="translate(${(w * 0.64).toFixed(1)} ${Y(i).toFixed(1)})">${shape(v, +((v.arcsec / 2) * k).toFixed(2))}</g><text x="${w}" font-size="${fs}" y="${y}" text-anchor="end" fill="${c}">${v.dawn ? '새벽' : '저녁'}</text></g>`; });
+  rows.forEach((v, i) => { const c = i === rows.length - 1 ? '#f3f1ea' : '#a9abb8', y = (Y(i) + fs * 0.35).toFixed(1); s += `<g class="night"><text x="0" font-size="${fs}" y="${y}" fill="${c}">${narrow ? local(v.t, { year: '2-digit', month: 'numeric', day: 'numeric' }).replace(/\. /g, '/').replace('.', '') : local(v.t, { year: 'numeric', month: 'long', day: 'numeric' })}</text><g transform="translate(${(w * 0.64).toFixed(1)} ${Y(i).toFixed(1)})">${shape(v, +((v.arcsec / 2) * k).toFixed(2))}</g><text x="${w}" font-size="${fs}" y="${y}" text-anchor="end" fill="${c}">${v.dawn ? '새벽' : '저녁'}</text></g>`; });
   return s;
 }
 // 날짜를 둘 자리: 점에서 떨어진 거리(음수는 해 쪽)와 비켜 갈 각. 가까운 것부터 겹치지 않는 첫 자리에 둔다
