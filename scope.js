@@ -4740,10 +4740,11 @@ var ur = (e, t) => [1, -1].map((n) => {
 	return r && /* @__PURE__ */ new Date(Math[n > 0 ? "floor" : "ceil"](r.date / 6e4) * 6e4);
 }).filter(Boolean).sort((t, n) => ar(e, n).alt - ar(e, t).alt)[0];
 function dr(e, t) {
-	let n = nr[e].low ? sr(t) < nr[e].sun && ar(e, t).alt >= rr(e) ? t : ur(e, t) : lr(e, t);
+	let n = nr[e].low ? sr(t) < nr[e].sun && ar(e, t).alt >= rr(e) ? t : ur(e, t) : lr(e, t), r = ar(e, n).alt;
 	return {
 		t: n,
-		up: ar(e, n).alt >= rr(e) && !(e === "moon" && Math.cos(fr(n) * En) > .94)
+		past: [324e5, -108e5].every((e) => Math.floor((+n + e) / 864e5) !== Math.floor((+t + e) / 864e5)),
+		up: r >= rr(e) && !(e === "moon" && Math.cos(fr(n) * En) > .94)
 	};
 }
 var fr = (e) => function(e) {
@@ -4940,13 +4941,17 @@ var ri = (e) => {
 	19,
 	-19,
 	24,
-	-24
+	-24,
+	30,
+	-30
 ].flatMap((e) => [
 	0,
 	.5,
 	-.5,
 	1,
-	-1
+	-1,
+	1.4,
+	-1.4
 ].map((t) => [e, t])), 
 // src/watch.js
 pi = (e, t, n) => e + (/[가-힣]/.test(e.at(-1)) && (e.charCodeAt(e.length - 1) - 44032) % 28 ? t : n), mi = [
@@ -5047,21 +5052,33 @@ pi = (e, t, n) => e + (/[가-힣]/.test(e.at(-1)) && (e.charCodeAt(e.length - 1)
 				}).join("L")}"/>`;
 			}), p += `<circle cx="${a}" cy="${o}" r="7" fill="#ffd257"/><text x="${a}" y="${o - 10}" font-size="${r}" text-anchor="middle" fill="#ffd257">해</text><circle cx="${a}" cy="${u}" r="4.5" fill="#7db4ff"/><text x="${a + 9}" y="${u + 4}" font-size="${r}" fill="#7db4ff">지구</text>`, e.forEach((e, t) => {
 				p += `<g class="at" transform="translate(${d[t].join(" ")}) rotate(${(90 - Math.atan2(e.y, e.x) * 180 / Math.PI).toFixed(1)})"><circle class="dot" r="${s}" fill="#4a4636"/><path d="M${-s} 0A${s} ${s} 0 0 0 ${s} 0Z" fill="${li}"/></g>`;
-			}), [...e.keys()].reverse().forEach((i) => {
-				let o = e[i], [s, c] = d[i], l = Math.atan2(o.y, o.x), m = ci(o.t), h = m.length * r * .54 + 4, g = fi.map(([e, t]) => [s + Math.cos(l + t) * (e + Math.sign(e) * Math.abs(Math.cos(l + t)) * h / 3), c - Math.sin(l + t) * e]).find(([e, o]) => {
-					let s = ([t, n]) => Math.hypot(Math.max(Math.abs(t - e) - h / 2, 0), Math.max(Math.abs(n - o) - r / 2, 0));
-					return !((e) => f.some((t) => Math.abs(e[0] - t[0]) < (e[2] + t[2]) / 2 && Math.abs(e[1] - t[1]) < (e[3] + t[3]) / 2) || e[0] - e[2] / 2 < 0 || e[0] + e[2] / 2 > t || e[1] - e[3] / 2 < 0 || e[1] + e[3] / 2 > n)([
-						e,
-						o,
-						h,
-						r + 3
-					]) && [...d, [a, u]].every((e, t) => t === i || s(e) > s(d[i]) + 2);
-				});
-				g && (f.push([
-					...g,
-					h,
+			}), [...e.keys()].reverse().forEach((c) => {
+				let l = e[c], [m, h] = d[c], g = Math.atan2(l.y, l.x), _ = ci(l.t), v = _.length * r * .54 + 4, y = fi.map(([e, t]) => [
+					m + Math.cos(g + t) * (e + Math.sign(e) * Math.abs(Math.cos(g + t)) * v / 3),
+					h - Math.sin(g + t) * e,
+					e
+				]).filter(([e, i]) => !((e) => f.some((t) => Math.abs(e[0] - t[0]) < (e[2] + t[2]) / 2 && Math.abs(e[1] - t[1]) < (e[3] + t[3]) / 2) || e[0] - e[2] / 2 < 0 || e[0] + e[2] / 2 > t || e[1] - e[3] / 2 < 0 || e[1] + e[3] / 2 > n)([
+					e,
+					i,
+					v,
 					r + 3
-				]), p += `<text class="when" x="${g[0].toFixed(1)}" y="${(g[1] + r * .36).toFixed(1)}" font-size="${r}" text-anchor="middle" fill="${i === e.length - 1 ? "#f3f1ea" : "#c3c5cf"}">${m}</text>`);
+				])), b = y.filter(([e, t]) => {
+					let n = ([n, i]) => Math.hypot(Math.max(Math.abs(n - e) - v / 2, 0), Math.max(Math.abs(i - t) - r / 2, 0));
+					return [...d, [a, u]].every((e, t) => t === c || n(e) > n(d[c]) + 2);
+				}), x = b.find(([e, t]) => {
+					let n = Math.abs(e - a), s = Math.abs(t - o), c = v / 2, l = r / 2;
+					return Math.hypot(Math.max(n - c, 0), Math.max(s - l, 0)) > .723 * i + 1.5 || Math.hypot(n + c, s + l) < .723 * i - 1.5;
+				}) ?? b[0], S = x ?? y.find((e) => e[2] <= -24);
+				if (S && !x) {
+					let e = Math.atan2(S[1] - h, S[0] - m), t = Math.hypot(S[1] - h, S[0] - m) - r * .6;
+					p += `<path d="M${[s + 1, t].map((t) => (m + Math.cos(e) * t).toFixed(1) + " " + (h + Math.sin(e) * t).toFixed(1)).join("L")}" stroke="rgba(243,241,234,.45)"/>`;
+				}
+				S && (f.push([
+					S[0],
+					S[1],
+					v,
+					r + 3
+				]), p += `<text class="when" x="${S[0].toFixed(1)}" y="${(S[1] + r * .36).toFixed(1)}" font-size="${r}" text-anchor="middle" fill="${c === e.length - 1 ? "#f3f1ea" : "#c3c5cf"}">${_}</text>`);
 			}), p;
 		} : function(e, t, n) {
 			let r = t < 240, i = n / 8, a = Math.min(r ? 11 : 12.5, Math.max(9.5, i * .6)), o = i * .86 / Math.max(44, ...e.map((e) => e.arcsec)), s = (e) => i * (e + .5), c = "";
@@ -5090,19 +5107,16 @@ pi = (e, t, n) => e + (/[가-힣]/.test(e.at(-1)) && (e.charCodeAt(e.length - 1)
 					return ar(e, n).alt >= rr(e) && n;
 				};
 				for (let e = 2;; e += 2) {
-					let a = (/* @__PURE__ */ new Date(+r(e + 1, 0) + 324e5)).getUTCDate(), o = i(r(e, Math.min(n.getUTCDate(), a)));
-					if (!o) continue;
-					let s = 0;
-					if (e > 2) for (let e = +t; e < +o; e += 864e5) i(new Date(e)) || s++;
-					return {
-						t: o,
-						hid: Math.round(s / 30.44)
+					let t = (/* @__PURE__ */ new Date(+r(e + 1, 0) + 324e5)).getUTCDate(), a = i(r(e, Math.min(n.getUTCDate(), t)));
+					if (a) return {
+						t: a,
+						gap: e
 					};
 				}
 			}("ven", e);
 			return {
 				t: t.t,
-				say: t.hid && "해와 가까워 약 " + (mi[t.hid] ?? t.hid) + " 달 동안 보이지 않았습니다"
+				say: t.gap > 2 && "금성이 해와 가깝거나 낮게 떠서, " + (mi[t.gap] ?? t.gap) + " 달 뒤로 건너뛰었습니다"
 			};
 		},
 		ask: (e, t) => t ? "금성이 해를 돕니다. 지구와 가까우면 크고 가늘게, 멀면 작고 둥글게 보입니다" : e < 2 ? "금성의 모양을 잘 보세요. 두 달 뒤에는 어떨까요?" : e < 4 ? "모양이 어떻게 달라졌나요? 두 달씩 더 지켜보세요" : e < 6 ? "크기도 달라졌나요? 공책의 그림을 견주어 보세요" : e < 8 ? "가장 둥글 때와 가장 가늘 때, 크기는 어떤가요?" : "왜 그럴까요? 공책 아래의 주황색 단추를 눌러 보세요"
@@ -45215,7 +45229,7 @@ function g7() {
 		a
 	]).join("\n"), Z("by").textContent = Q.wide && innerWidth < innerHeight ? a : "", performance.now() > u7 && (Z("step").textContent = function() {
 		let e = nr[Q.target];
-		if (Q.stage === "slew") return "망원경을 돌리는 중입니다";
+		if (Q.stage === "slew") return f5[Q.target].past && +px == +f5[Q.target].t ? pi(e.n, "은", "는") + " 오늘 볼 때가 지났습니다. 다음 날로 갑니다" : "망원경을 돌리는 중입니다";
 		if ($) return "";
 		if (r7()) return pi(e.n, "이", "가") + " 원 밖에 있습니다. " + h7() + "에서 끌어와 보세요";
 		if (!b5()) return "흐릿합니다. 아래 초점 손잡이를 돌려 보세요";
@@ -45242,12 +45256,12 @@ function y7() {
 	if (!_7 || !Q.target || !e.textContent) return;
 	let { d: t, cx: n, cy: r, low: i, side: a } = _7, o = e.style;
 	o.maxWidth = a ? a.w + "px" : "", o.whiteSpace = a ? "normal" : "nowrap";
-	let s = e.offsetWidth, c = e.offsetHeight, l = a5().view, u = t * (Q.wide ? .34 : .44), d = n - xx[0] / l * t, f = r + xx[1] / l * t, p = mx.arcsec / 7200 / l * t + 3, m = Math.hypot(s / 2, u) < t / 2 - 2, h = (e) => Math.hypot(Math.max(Math.abs(d - n) - s / 2, 0), Math.max(e - f, f - e - c, 0)) > p, g = a ? a.y : Math.min(r + t / 2 + 4, i - c + 2), [_, v] = [
+	let s = e.offsetWidth, c = e.offsetHeight, l = a5().view, u = t * (Q.wide ? .34 : .44), d = n - xx[0] / l * t, f = r + xx[1] / l * t, p = mx.arcsec / 7200 / l * t + 3, m = Math.hypot(s / 2, u) < t / 2 - 2, h = (e) => Math.hypot(Math.max(Math.abs(d - n) - s / 2, 0), Math.max(e - f, f - e - c, 0)) > p, g = a ? a.y : Math.min(r + t / 2 + 4, i - c + 2), _ = [
 		m && h(r + u - c) && [n, r + u - c],
 		(a ? a.y + c < i : r + t / 2 + 4 + c * .8 < i) && [a ? a.x + a.w / 2 : n, g],
 		m && h(r - u) && [n, r - u]
-	].find(Boolean) || [n, r + u - c];
-	o.left = _ + "px", o.top = v + "px";
+	].find(Boolean);
+	o.visibility = _ ? "" : "hidden", _ && (o.left = _[0] + "px", o.top = _[1] + "px");
 }
 function b7() {
 	let e = i5(), t = hi[Q.target], n = Z("sheet"), r = n.clientWidth, i = n.clientHeight, a = e.rows.length, o = [
